@@ -8,23 +8,18 @@ OhMyClaude настраивает Claude Code по готовому профил
 
 ## Установка и проверка проекта Codex
 
-Нужен Python 3.10 или новее. Выберите один из трёх способов установки. Чтобы попробовать код из этой ветки, установите пакет из исходников в виртуальном окружении. Команды `omc` и `ohmyclaude` запускают одну и ту же программу.
+Понадобятся Git и Python 3.10 или новее. В оболочке, совместимой с POSIX, установите программу из исходного кода в отдельное виртуальное окружение. Команды `omc` и `ohmyclaude` запускают одну и ту же программу.
 
 ```bash
-pipx install ohmyclaude
-```
-
-```bash
-python -m pip install ohmyclaude
-```
-
-```bash
-git clone https://github.com/Boulea7/ohmyclaude.git
+git clone --depth 1 https://github.com/Boulea7/ohmyclaude.git
 cd ohmyclaude
-python -m pip install -e .
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install .
+omc --help
 ```
 
-Пример рассчитан на оболочку, совместимую с POSIX. Команда `render` записывает файлы на диск и может перезаписать существующие. Создайте временный каталог за пределами пользовательских каталогов настроек.
+Команда `render` записывает файлы и может перезаписать существующие. Для проверки конфигурации Codex создайте новый временный каталог за пределами каталогов настроек.
 
 ```bash
 preview="$(mktemp -d)" &&
@@ -92,7 +87,7 @@ dest="$(mktemp -d)" &&
 ## Благодарности
 
 - [obra/superpowers](https://github.com/obra/superpowers)
-- [affaan-m/everything-claude-code](https://github.com/affaan-m/everything-claude-code)
+- [affaan-m/ECC](https://github.com/affaan-m/ECC)
 - [Claude Code Docs](https://code.claude.com/docs/en)
 - [OpenAI Codex Docs](https://developers.openai.com/codex/)
 - [google-gemini/gemini-cli](https://github.com/google-gemini/gemini-cli)

@@ -8,23 +8,18 @@ OhMyClaude 按预设配置 Claude Code。也可以指定输出目录，生成 Cl
 
 ## 安装并检查一个 Codex 项目
 
-需要 Python 3.10 或更高版本。下面三种方式任选一种。要使用当前仓库的代码，请在虚拟环境中从源码安装。`omc` 和 `ohmyclaude` 是同一个命令行工具的两个入口。
+准备 Git 和 Python 3.10 或更高版本。在兼容 POSIX 的 Shell 中，把仓库里的源码装进独立的虚拟环境。`omc` 和 `ohmyclaude` 都能启动同一个命令行工具。
 
 ```bash
-pipx install ohmyclaude
-```
-
-```bash
-python -m pip install ohmyclaude
-```
-
-```bash
-git clone https://github.com/Boulea7/ohmyclaude.git
+git clone --depth 1 https://github.com/Boulea7/ohmyclaude.git
 cd ohmyclaude
-python -m pip install -e .
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install .
+omc --help
 ```
 
-在 POSIX 兼容的 Shell 中运行以下命令。`render` 会实际写入文件，可能覆盖已有内容，请在各工具的用户配置目录之外新建临时目录。
+`render` 会写入文件，可能覆盖已有内容。请在各工具的配置目录之外新建临时目录，预览生成的 Codex 配置。
 
 ```bash
 preview="$(mktemp -d)" &&
@@ -92,7 +87,7 @@ dest="$(mktemp -d)" &&
 ## 鸣谢
 
 - [obra/superpowers](https://github.com/obra/superpowers) — 强工作流约束、设计先行、技能驱动
-- [affaan-m/everything-claude-code](https://github.com/affaan-m/everything-claude-code) — 分层 rules / skills / hooks / troubleshooting 组织方式
+- [affaan-m/ECC](https://github.com/affaan-m/ECC) — 分层 rules / skills / hooks / troubleshooting 组织方式
 - [Claude Code Docs](https://code.claude.com/docs/en) — 当前官方 hooks、plugins、memory、subagents 能力
 - [OpenAI Codex Docs](https://developers.openai.com/codex/) — 当前官方 `AGENTS.md`、skills、subagents、config 能力
 - [google-gemini/gemini-cli](https://github.com/google-gemini/gemini-cli) — 当前 Gemini CLI 的 extension、commands、skills、context 模式

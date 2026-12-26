@@ -8,23 +8,18 @@ OhMyClaude はプリセットに従って Claude Code を設定する CLI です
 
 ## インストールして Codex の設定を確認する
 
-Python 3.10 以上が必要です。次の方法から一つ選んでください。このリポジトリのコードを試す場合は、仮想環境でソースからインストールします。`omc` と `ohmyclaude` は同じ CLI を起動します。
+Git と Python 3.10 以上を用意します。POSIX 互換シェルで、このリポジトリのソースから仮想環境にインストールします。`omc` と `ohmyclaude` は同じ CLI を起動します。
 
 ```bash
-pipx install ohmyclaude
-```
-
-```bash
-python -m pip install ohmyclaude
-```
-
-```bash
-git clone https://github.com/Boulea7/ohmyclaude.git
+git clone --depth 1 https://github.com/Boulea7/ohmyclaude.git
 cd ohmyclaude
-python -m pip install -e .
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install .
+omc --help
 ```
 
-以下は POSIX 互換シェル用の例です。`render` は実際にファイルを書き込み、既存の内容を上書きすることがあります。各ツールのユーザー設定ディレクトリの外に一時ディレクトリを作ります。
+`render` はファイルを書き込むため、既存の内容を上書きすることがあります。各ツールの設定ディレクトリの外に一時ディレクトリを作り、生成した Codex の設定を確認します。
 
 ```bash
 preview="$(mktemp -d)" &&
@@ -92,7 +87,7 @@ dest="$(mktemp -d)" &&
 ## 謝辞
 
 - [obra/superpowers](https://github.com/obra/superpowers) — ワークフロー規律、設計先行、skill 駆動
-- [affaan-m/everything-claude-code](https://github.com/affaan-m/everything-claude-code) — layered rules / skills / hooks / troubleshooting の構成
+- [affaan-m/ECC](https://github.com/affaan-m/ECC) — layered rules / skills / hooks / troubleshooting の構成
 - [Claude Code Docs](https://code.claude.com/docs/en) — hooks、plugins、memory、subagents の最新仕様
 - [OpenAI Codex Docs](https://developers.openai.com/codex/) — `AGENTS.md`、skills、subagents、config の最新仕様
 - [google-gemini/gemini-cli](https://github.com/google-gemini/gemini-cli) — Gemini CLI の extension、commands、skills、context モード

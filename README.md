@@ -8,23 +8,18 @@ OhMyClaude configures Claude Code from a preset. You can also generate a Claude 
 
 ## Install and inspect a Codex project
 
-Use Python 3.10+ and choose one installation method. To follow the examples against this checkout, use the source option in a virtual environment. Both `omc` and `ohmyclaude` run the same CLI.
+Use Git and Python 3.10 or later. Install this checkout in a virtual environment from a POSIX shell. Both `omc` and `ohmyclaude` start the same CLI.
 
 ```bash
-pipx install ohmyclaude
-```
-
-```bash
-python -m pip install ohmyclaude
-```
-
-```bash
-git clone https://github.com/Boulea7/ohmyclaude.git
+git clone --depth 1 https://github.com/Boulea7/ohmyclaude.git
 cd ohmyclaude
-python -m pip install -e .
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install .
+omc --help
 ```
 
-Run the following in a POSIX shell. `render` writes files and can overwrite existing ones, so start in a fresh directory outside the tools’ home directories.
+The next command writes files and can overwrite existing ones. Preview the Codex configuration in a fresh directory outside your tools’ configuration folders.
 
 ```bash
 preview="$(mktemp -d)" &&
@@ -92,7 +87,7 @@ dest="$(mktemp -d)" &&
 ## Acknowledgements
 
 - [obra/superpowers](https://github.com/obra/superpowers) — workflow discipline, design-first thinking, skill-driven execution
-- [affaan-m/everything-claude-code](https://github.com/affaan-m/everything-claude-code) — layered rules / skills / hooks / troubleshooting organization
+- [affaan-m/ECC](https://github.com/affaan-m/ECC) — layered rules / skills / hooks / troubleshooting organization
 - [Claude Code Docs](https://code.claude.com/docs/en) — current hooks, plugins, memory, and subagent capabilities
 - [OpenAI Codex Docs](https://developers.openai.com/codex/) — current `AGENTS.md`, skills, subagents, and config capabilities
 - [google-gemini/gemini-cli](https://github.com/google-gemini/gemini-cli) — current Gemini CLI extension, command, skill, and project context patterns
