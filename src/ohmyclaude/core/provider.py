@@ -135,7 +135,7 @@ class ProviderSwitcher:
         self._custom_providers.clear()
 
         try:
-            import yaml  # type: ignore[import-untyped]
+            import yaml
 
             with open(PROVIDERS_FILE, encoding="utf-8") as f:
                 data = yaml.safe_load(f) or {}

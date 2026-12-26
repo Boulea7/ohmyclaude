@@ -6,7 +6,7 @@ with support for array deduplication and custom merge strategies.
 
 from typing import Any
 
-from deepmerge import Merger  # type: ignore[attr-defined]
+from deepmerge import Merger
 
 
 def _merge_arrays_append(
@@ -87,8 +87,8 @@ def deep_merge(base: dict[str, Any], override: dict[str, Any]) -> dict[str, Any]
         {"a": {"b": 10, "c": 2}, "items": [1, 2, 3]}
     """
     # Create copies to avoid mutating originals
-    base_copy = _deep_copy(base)
-    override_copy = _deep_copy(override)
+    base_copy: dict[str, Any] = _deep_copy(base)
+    override_copy: dict[str, Any] = _deep_copy(override)
 
     return _config_merger.merge(base_copy, override_copy)
 
